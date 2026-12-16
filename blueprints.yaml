@@ -1,0 +1,46 @@
+name: Grades.com Reviews
+slug: grades-reviews
+type: plugin
+version: 1.0.0
+description: "Show your Google reviews and reviews from other sites on your Grav site with a Grades.com review widget: rating badge, review button, carousel, grid, list with replies, spotlight quote or floating badge. Add it with a shortcode or the grades_widget() Twig function."
+icon: star
+author:
+  name: Grades.com
+  email: support@grades.com
+  url: https://www.grades.com
+homepage: https://www.grades.com/integrations
+keywords: reviews, google reviews, review widget, testimonials, ratings, reputation, grades.com, star rating, customer reviews, shortcode
+bugs: https://github.com/smart-sites/grav-plugin-grades-reviews/issues
+docs: https://github.com/smart-sites/grav-plugin-grades-reviews/blob/main/README.md
+license: MIT
+
+compatibility:
+  grav: ['1.7', '2.0']
+
+dependencies:
+  - { name: grav, version: '>=1.7.0' }
+
+form:
+  validation: strict
+  fields:
+    enabled:
+      type: toggle
+      label: Plugin status
+      highlight: 1
+      default: 1
+      options:
+        1: Enabled
+        0: Disabled
+      validate:
+        type: bool
+
+    default_code:
+      type: textarea
+      label: Default widget code
+      help: Shown by the [grades-widget] shortcode and the grades_widget() Twig function when no other code is given.
+      description: "In Grades.com, open Review Widgets (https://my.grades.com/review-widgets), choose a design and copy its code here. Only the widget settings are saved, never scripts."
+      placeholder: '<div data-grades-widget="carousel" data-key="..."></div>'
+      rows: 5
+      validate:
+        type: textarea
+        max: 20000
