@@ -1,7 +1,7 @@
 name: Grades.com Reviews
 slug: grades-reviews
 type: plugin
-version: 1.0.0
+version: 1.0.1
 description: "Show your Google reviews and reviews from other sites on your Grav site with a Grades.com review widget: rating badge, review button, carousel, grid, list with replies, spotlight quote or floating badge. Add it with a shortcode or the grades_widget() Twig function."
 icon: star
 author:

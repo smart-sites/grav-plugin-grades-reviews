@@ -26,6 +26,8 @@ class GradesReviewsPlugin extends Plugin
     {
         return [
             'onPluginsInitialized' => ['onPluginsInitialized', 0],
+            // Subscribed here, not in onPluginsInitialized: isAdmin() is false during Admin2's API requests.
+            'onAdminSave' => ['onAdminSave', 0],
             // Grav 2: lets grades_widget() run in page-content Twig under the sandbox.
             'onBuildTwigSandboxPolicy' => ['onBuildTwigSandboxPolicy', 0],
         ];
@@ -44,10 +46,6 @@ class GradesReviewsPlugin extends Plugin
     public function onPluginsInitialized(): void
     {
         if ($this->isAdmin()) {
-            $this->enable([
-                'onAdminSave' => ['onAdminSave', 0],
-            ]);
-
             return;
         }
 
@@ -111,7 +109,7 @@ class GradesReviewsPlugin extends Plugin
         $admin = $this->grav['admin'] ?? null;
         $object = $event['object'] ?? null;
 
-        if (!$admin || ($admin->location ?? null) !== 'plugins' || ($admin->route ?? null) !== 'grades-reviews'
+        if (!$admin || !self::isSettingsRoute($admin->location ?? null, $admin->route ?? null)
             || !\is_object($object) || !method_exists($object, 'get') || !method_exists($object, 'set')) {
             return;
         }
@@ -123,5 +121,28 @@ class GradesReviewsPlugin extends Plugin
         if (trim($code) !== '' && $clean === '' && method_exists($admin, 'setMessage')) {
             $admin->setMessage('This is not a Grades.com widget code. Copy the whole code again from Review Widgets.', 'error');
         }
+    }
+
+    /**
+     * True for this plugin's settings page: Admin 1 (location "plugins", route "grades-reviews")
+     * or Admin2 (route "/plugins/grades-reviews").
+     *
+     * @param mixed $location
+     * @param mixed $route
+     */
+    public static function isSettingsRoute($location, $route): bool
+    {
+        if (!\is_string($route)) {
+            return false;
+        }
+
+        $route = trim($route, '/');
+
+        if (strpos($route, 'plugins/') === 0) {
+            $location = 'plugins';
+            $route = substr($route, \strlen('plugins/'));
+        }
+
+        return $location === 'plugins' && $route === 'grades-reviews';
     }
 }

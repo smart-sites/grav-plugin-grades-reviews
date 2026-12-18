@@ -94,9 +94,11 @@ The plugin needs no API key. The key in the widget code is a publishable key tha
 
 ```
 php tests/WidgetCodeTest.php
+php tests/AdminSaveTest.php
 ```
 
-Checks the parser, the parameter rules, the printed element and the loader, with no Grav needed.
+Checks the parser, the parameter rules, the printed element, the loader and the settings cleanup on save (Admin 1 and
+Admin2), with no Grav needed. The tests are in the repository only, not in the release package.
 
 ## Support
 
